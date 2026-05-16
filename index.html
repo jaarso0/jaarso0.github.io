@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Name — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --text: #e8e8e8;
+      --muted: #b1b1b1;
+      --faint: #bcbcbc;
+      --border: #1e1e1e;
+      --tag-bg: #141414;
+      --link: #e8e8e8;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { font-size: 16px; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── page wrapper ── */
+    .page {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 80px 32px 120px;
+    }
+
+    /* ── header ── */
+    header {
+      margin-bottom: 56px;
+    }
+
+    .name {
+      font-size: 28px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .role {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 20px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .header-meta a {
+      color: var(--muted);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1px;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .header-meta a:hover {
+      color: var(--text);
+      border-color: var(--muted);
+    }
+
+    .available {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #aaa;
+      background: #161616;
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-top: 16px;
+    }
+
+    .available-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #4caf72;
+      animation: blink 2s infinite;
+    }
+
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+    /* ── divider ── */
+    hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 40px 0;
+    }
+
+    /* ── section ── */
+    .section {
+      margin-bottom: 48px;
+    }
+
+    .section-title {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    /* ── body text ── */
+    .body-text {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+
+    .body-text strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* ── stack ── */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      background: var(--tag-bg);
+      color: var(--muted);
+      padding: 4px 10px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    /* ── projects ── */
+    .project {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .project:first-child {
+      border-top: 1px solid var(--border);
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 8px;
+    }
+
+    .project-name {
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+
+    .project-name a {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .project-name a:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .project-link {
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+
+    .project-link:hover { color: var(--text); }
+
+    .project-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 12px;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .project-tags .tag {
+      font-size: 11px;
+      padding: 2px 8px;
+    }
+
+    /* ── experience ── */
+    .exp-item {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .exp-item:first-child { border-top: 1px solid var(--border); }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 4px;
+    }
+
+    .exp-role {
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .exp-date {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .exp-org {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .exp-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ── contact ── */
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .contact-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+    }
+
+    .contact-item:first-child { border-top: 1px solid var(--border); }
+
+    .contact-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .contact-value {
+      font-size: 13px;
+      color: var(--muted);
+      font-family: 'DM Mono', monospace;
+    }
+
+    .contact-item:hover .contact-label { text-decoration: underline; text-underline-offset: 3px; }
+
+    /* ── footer ── */
+    footer {
+      margin-top: 80px;
+      font-size: 12px;
+      color: var(--faint);
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <header>
+    <p class="name">Juveria Zaheer</p>
+    <p class="role">AI/ML Engineer · B.E CSE, 2026</p>
+    <div class="header-meta">
+      <span>Hyderabad, India</span>
+      <a href="https://github.com/jaarso0" target="_blank">github.com/jaarso0</a>
+      <a href="https://linkedin.com/in/juveriazaheer" target="_blank">linkedin</a>
+      <a href="mailto:juveriazaheer007@email.com">juveriazaheer007@email.com</a>
+    </div>
+    <div class="available">
+      <div class="available-dot"></div>
+      Open to internships
+    </div>
+  </header>
+
+  <hr>
+
+  <!-- ABOUT -->
+  <div class="section">
+    <p class="section-title">About</p>
+    <p class="body-text">
+      I'm an year 3 AI/ML-focused computer science & engineering student with hands-on experience building end-to-end RAG pipelines, multi-agent
+LLM systems, and performance-critical backend architectures. Strong foundation in system design, model integration,
+and scalable inference pipelines using Python, C++, LangChain, and FAISS
+    </p>
+  </div>
+
+  <!-- STACK -->
+  <div class="section">
+    <p class="section-title">Stack</p>
+    <div class="tags">
+      <span class="tag">Python</span>
+      <span class="tag">C++</span>
+      <span class="tag">FastAPI</span>
+      <span class="tag">LangChain</span>
+      <span class="tag">Django</span>
+      <span class="tag">Java</span>
+      <span class="tag">FAISS</span>
+      <span class="tag">HuggingFace</span>
+      <span class="tag">Whisper</span>
+      <span class="tag">Tesseract</span>
+      <span class="tag">Boost.Beast</span>
+      <span class="tag">React</span>
+      <span class="tag">Three.js</span>
+      <span class="tag">Docker</span>
+      <span class="tag">SQL</span>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- PROJECTS -->
+  <div class="section">
+    <p class="section-title">Projects</p>
+
+    <div class="project">
+      <div class="project-header">
+        <p class="project-name"><a href="#">Multi-Modal RAG Framework</a></p>
+        <a class="project-link" href="#" target="_blank">GitHub ↗</a>
+      </div>
+      <p class="project-desc">
+        Production-grade knowledge retrieval system that ingests PDFs, images, audio, and video. Built a pluggable extractor architecture on top of LangChain, FAISS, and HuggingFace embeddings with a Gemini LLM chain. Solo project — pip installable, Dockerised, fully documented.
+      </p>
+      <div class="project-tags">
+        <span class="tag">FastAPI</span>
+        <span class="tag">LangChain</span>
+        <span class="tag">FAISS</span>
+        <span class="tag">Whisper</span>
+        <span class="tag">OpenCV</span>
+        <span class="tag">Gemini</span>
+        <span class="tag">Docker</span>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-header">
+        <p class="project-name"><a href="#">Low-Latency C++ Trading System</a></p>
+        <a class="project-link" href="https://github.com/yourhandle/Low-Latency-C-Trading-System-for-Deribit" target="_blank">GitHub ↗</a>
+      </div>
+      <p class="project-desc">
+        Three-thread WebSocket trading engine on the Deribit testnet. Sub-millisecond p99 latency. Built from scratch using Boost.Beast and nlohmann/json — no framework, no tutorial. Lock-free queue between threads, full order lifecycle.
+      </p>
+      <div class="project-tags">
+        <span class="tag">C++</span>
+        <span class="tag">Boost.Beast</span>
+        <span class="tag">WebSockets</span>
+        <span class="tag">Multithreading</span>
+        <span class="tag">Deribit API</span>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-header">
+        <p class="project-name"><a href="#">Masai — Multi-Agent Coding System</a></p>
+        <a class="project-link" href="#" target="_blank">GitHub ↗</a>
+      </div>
+      <p class="project-desc">
+        Eigent-style parallel agent system for full-stack code generation. SQLite-backed blackboard memory, Tree-sitter AST knowledge graph, MCP tool integration. Designed for dual deploy — Electron desktop and Vite/React web.
+      </p>
+      <div class="project-tags">
+        <span class="tag">Agents</span>
+        <span class="tag">MCP</span>
+        <span class="tag">Tree-sitter</span>
+        <span class="tag">SQLite</span>
+        <span class="tag">Electron</span>
+        <span class="tag">React</span>
+      </div>
+    </div>
+
+  </div>
+
+  <hr>
+
+  <!-- EDUCATION -->
+  <div class="section">
+    <p class="section-title">Education</p>
+    <div class="exp-item">
+      <div class="exp-header">
+        <p class="exp-role">B.E — Computer Science</p>
+        <span class="exp-date">2023 – 2026</span>
+      </div>
+      <p class="exp-org">Muffakham Jah college of engineering, Hyderabad</p>
+      <p class="exp-desc">Relevant coursework: Machine Learning, Deep Learning, Data Structures & Algorithms, Operating Systems, Computer Networks.</p>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- CONTACT -->
+  <div class="section">
+    <p class="section-title">Contact</p>
+    <div class="contact-list">
+      <a class="contact-item" href="mailto:juveriazaheer007@email.com">
+        <span class="contact-label">Email</span>
+        <span class="contact-value">juveriazaheer007@email.com</span>
+      </a>
+      <a class="contact-item" href="https://github.com/jaarso0" target="_blank">
+        <span class="contact-label">GitHub</span>
+        <span class="contact-value">@jaarso0</span>
+      </a>
+      <a class="contact-item" href="https://www.linkedin.com/in/juveriazaheer/" target="_blank">
+        <span class="contact-label">LinkedIn</span>
+        <span class="contact-value">Juveria Zaheer</span>
+      </a>
+      <!-- <a class="contact-item" href="https://wellfound.com/u/juveriazaheer" target="_blank">
+        <span class="contact-label">Wellfound</span>
+        <span class="contact-value">@juveriazaheer</span>
+      </a> -->
+    </div>
+  </div>
+
+  <footer>Last updated May 2026</footer>
+
+</div>
+</body>
+</html>
